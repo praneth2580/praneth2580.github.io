@@ -1796,6 +1796,48 @@ kbd {
         font-size: 21px;
         gap: 10px;
     }
+
+    /* Keep the channel name readable: drop the "LIVE" word and "CH" prefix */
+    .strip-live {
+        padding: 5px;
+    }
+
+    .strip-live-text,
+    .strip-pre {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    /* Narrower guide so more of the five years fits on screen */
+    .epg {
+        min-width: 600px;
+        --epg-label: 96px;
+    }
+
+    .epg-label {
+        padding: 10px 12px;
+        font-size: var(--t-sm);
+    }
+
+    .epg-block {
+        padding: 6px 10px;
+    }
+
+    .guide-tab {
+        flex-basis: min(230px, 78%);
+    }
+
+    .ch-head {
+        margin-bottom: 28px;
+    }
+
+    .company-role {
+        font-size: var(--t-md);
+    }
 }
 
 /* Short windows: compact the control panel */
@@ -1832,7 +1874,7 @@ kbd {
 }
 
 /* Phones and small tablets: the panel becomes a remote-style strip */
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-height: 500px) {
     .room {
         padding: 0;
     }
@@ -1930,6 +1972,165 @@ kbd {
     .power-row {
         gap: 8px;
         padding-right: 4px;
+    }
+}
+
+/* Phones (portrait): the panel becomes a two-row remote.
+   Row 1: all seven channel keys. Row 2: LED, CH -/+, picture switch, power. */
+@media (max-width: 600px) and (min-height: 501px) {
+    .tv {
+        gap: 6px;
+        padding: 6px;
+        padding-bottom: max(6px, env(safe-area-inset-bottom));
+    }
+
+    .bezel {
+        padding: 6px;
+        border-radius: 16px;
+    }
+
+    .panel {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        grid-template-areas:
+            "keys keys keys keys"
+            "led  ch   sw   pwr";
+        align-items: center;
+        gap: 8px 12px;
+        padding: 8px 10px 10px;
+        overflow: visible;
+    }
+
+    .channel-keys {
+        grid-area: keys;
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 5px;
+        width: 100%;
+    }
+
+    .channel-keys a {
+        min-width: 0;
+        min-height: 46px;
+        align-content: start;
+    }
+
+    .key-cap {
+        width: 100%;
+        height: 32px;
+    }
+
+    .key-label {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 9.5px;
+        font-stretch: 62%;
+        font-weight: 800;
+    }
+
+    .led {
+        grid-area: led;
+        width: 58px;
+        height: 42px;
+        font-size: 40px;
+    }
+
+    .ch-pair {
+        grid-area: ch;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .pbtn {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+        height: 40px;
+        font-size: 19px;
+        white-space: nowrap;
+    }
+
+    .switch {
+        grid-area: sw;
+        min-height: 44px;
+    }
+
+    .power-row {
+        grid-area: pwr;
+        padding-right: 0;
+    }
+
+    .power {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Phones (landscape): one slim row, so the picture keeps most of the height */
+@media (max-height: 500px) {
+    .tv {
+        gap: 6px;
+        padding: 6px;
+        padding-left: max(6px, env(safe-area-inset-left));
+        padding-right: max(6px, env(safe-area-inset-right));
+    }
+
+    .bezel {
+        padding: 5px;
+        border-radius: 14px;
+    }
+
+    .panel {
+        justify-content: center;
+        gap: 10px;
+        padding: 6px 10px;
+        overflow: visible;
+    }
+
+    .led {
+        width: 52px;
+        height: 38px;
+        font-size: 36px;
+    }
+
+    .channel-keys a {
+        gap: 2px;
+    }
+
+    .key-cap {
+        width: 40px;
+        height: 28px;
+        font-size: 20px;
+    }
+
+    .key-label {
+        font-size: 9px;
+        font-stretch: 75%;
+    }
+
+    .ch-pair {
+        flex-direction: row;
+    }
+
+    .pbtn {
+        width: 50px;
+        height: 34px;
+    }
+
+    .power {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (max-width: 359px) and (min-height: 501px) {
+    .panel {
+        column-gap: 8px;
+    }
+
+    .pbtn {
+        font-size: 16px;
     }
 }
 

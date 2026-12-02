@@ -255,7 +255,7 @@
             if (a.getAttribute("data-tune") === ch) a.setAttribute("aria-current", "true");
             else a.removeAttribute("aria-current");
         });
-        nowCh.textContent = "CH " + ch + "  " + byCh[ch].getAttribute("data-name");
+        nowCh.innerHTML = '<span class="strip-pre">CH </span>' + ch + " " + esc(byCh[ch].getAttribute("data-name"));
         led.textContent = ch;
         // The knob sweeps from -150deg (first channel) to +150deg (last channel)
         var idx = order.indexOf(ch);
