@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+    Résumé source. To rebuild the PDF: open this file in Chrome,
+    Print, "Save as PDF", paper A4, margins "Default", background graphics on,
+    and save it over "Praneth Vasudeo Pujari.pdf" in the site root.
+-->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Praneth Vasudeo Pujari, Résumé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=VT323&display=swap"
+        rel="stylesheet" />
+    <style>
+        @page {
+            size: A4;
+            margin: 13mm 15mm 15mm;
+        }
+
+        :root {
+            --ink: #0b1433;
+            --muted: #4a5679;
+            --blue: #1a3bb3;
+            --rule: #cfd5e4;
+            --live: #d42424;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: "Archivo", Arial, sans-serif;
+            font-size: 9.4pt;
+            line-height: 1.42;
+            font-variant-numeric: tabular-nums;
+        }
+
+        h1,
+        h2,
+        h3,
+        p,
+        ul,
+        dl,
+        dd {
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ---------- Header ---------- */
+        .bars {
+            display: flex;
+            width: 58mm;
+            height: 2mm;
+            margin-bottom: 5mm;
+        }
+
+        .bars span {
+            flex: 1;
+        }
+
+        .bars span:nth-child(1) { background: #c0c0c0; }
+        .bars span:nth-child(2) { background: #c0c000; }
+        .bars span:nth-child(3) { background: #00c0c0; }
+        .bars span:nth-child(4) { background: #00c000; }
+        .bars span:nth-child(5) { background: #c000c0; }
+        .bars span:nth-child(6) { background: #c00000; }
+        .bars span:nth-child(7) { background: #0000c0; }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 8mm;
+        }
+
+        h1 {
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.84;
+        }
+
+        .first {
+            display: block;
+            font-size: 44pt;
+            font-stretch: 62%;
+            letter-spacing: -0.01em;
+        }
+
+        .rest {
+            display: block;
+            margin-top: 1.6mm;
+            font-size: 15pt;
+            font-weight: 300;
+            font-stretch: 125%;
+            letter-spacing: -0.01em;
+            color: var(--muted);
+        }
+
+        .contact {
+            list-style: none;
+            text-align: right;
+            font-size: 8.8pt;
+            line-height: 1.6;
+        }
+
+        .contact a {
+            color: var(--blue);
+        }
+
+        .lede {
+            margin-top: 5mm;
+            padding-top: 3.4mm;
+            border-top: 1.4pt solid var(--ink);
+            font-size: 10.2pt;
+            line-height: 1.45;
+        }
+
+        .lede strong {
+            font-weight: 700;
+        }
+
+        /* ---------- Sections ---------- */
+        section {
+            margin-top: 5.4mm;
+        }
+
+        h2 {
+            display: flex;
+            align-items: baseline;
+            gap: 2.4mm;
+            margin-bottom: 2.6mm;
+            font-size: 12.5pt;
+            font-weight: 900;
+            font-stretch: 68%;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            break-after: avoid;
+        }
+
+        h2 .ch {
+            font-family: "VT323", monospace;
+            font-size: 13pt;
+            font-weight: 400;
+            letter-spacing: 0;
+            color: var(--blue);
+        }
+
+        h2::after {
+            content: "";
+            flex: 1;
+            align-self: center;
+            border-top: 0.6pt solid var(--rule);
+        }
+
+        /* ---------- Jobs ---------- */
+        /* Each job starts on its own page so neither is split at the header */
+        .job + .job {
+            break-before: page;
+        }
+
+        .job-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 6mm;
+            break-after: avoid;
+        }
+
+        .job-title {
+            font-size: 11.4pt;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .job-org {
+            font-size: 9.8pt;
+            font-weight: 600;
+        }
+
+        .when {
+            flex: none;
+            font-size: 9pt;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .now {
+            display: inline-block;
+            margin-right: 1.6mm;
+            padding: 0.2mm 1.4mm;
+            border-radius: 0.8mm;
+            background: var(--live);
+            color: #fff;
+            font-size: 7.4pt;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            vertical-align: 0.3mm;
+        }
+
+        .job-sum {
+            margin-top: 1.4mm;
+            color: var(--muted);
+            break-after: avoid;
+        }
+
+        .proj {
+            margin-top: 2.6mm;
+            break-inside: avoid;
+        }
+
+        h3 {
+            font-size: 9.8pt;
+            font-weight: 700;
+        }
+
+        .tech {
+            font-size: 8.4pt;
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        ul.points {
+            list-style: none;
+            margin-top: 0.6mm;
+        }
+
+        .points li {
+            position: relative;
+            padding-left: 3.4mm;
+        }
+
+        .points li + li {
+            margin-top: 0.3mm;
+        }
+
+        .points li::before {
+            content: "";
+            position: absolute;
+            left: 0.4mm;
+            top: 0.58em;
+            width: 1.3mm;
+            height: 1.3mm;
+            background: var(--blue);
+        }
+
+        /* ---------- Skills ---------- */
+        .skills div {
+            display: grid;
+            grid-template-columns: 27mm 1fr;
+            gap: 3mm;
+            padding: 0.5mm 0;
+        }
+
+        .skills dt {
+            font-weight: 700;
+        }
+
+        /* ---------- Side projects ---------- */
+        .side {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8mm 7mm;
+            list-style: none;
+        }
+
+        .side li {
+            break-inside: avoid;
+        }
+
+        .side a {
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .more {
+            margin-top: 2.6mm;
+            color: var(--muted);
+        }
+
+        .more a {
+            color: var(--blue);
+        }
+
+        /* ---------- Education ---------- */
+        .edu li {
+            display: flex;
+            justify-content: space-between;
+            gap: 6mm;
+            padding: 0.6mm 0;
+        }
+
+        .edu {
+            list-style: none;
+        }
+
+        .edu span {
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="head">
+            <h1><span class="first">Praneth</span><span class="rest">Vasudeo Pujari</span></h1>
+            <ul class="contact">
+                <li>Mumbai, India</li>
+                <li>+91 75067 38809</li>
+                <li><a href="mailto:praneth.v.poojary25800@gmail.com">praneth.v.poojary25800@gmail.com</a></li>
+                <li><a href="https://www.linkedin.com/in/praneth-poojary-647420185">linkedin.com/in/praneth-poojary-647420185</a></li>
+                <li><a href="https://github.com/praneth2580">github.com/praneth2580</a></li>
+                <li><a href="https://praneth2580.github.io/">praneth2580.github.io</a></li>
+            </ul>
+        </div>
+        <p class="lede">
+            <strong>Senior full-stack developer with five years of experience</strong> building payment systems,
+            point-of-sale platforms, AI analytics and Android TV apps. I work across the whole stack, from Go and
+            Node.js services and their databases to React and Next.js consoles and native mobile apps, and I am
+            happiest owning a product from the first schema to production.
+        </p>
+    </header>
+
+    <section>
+        <h2><span class="ch">01</span>Experience</h2>
+
+        <article class="job">
+            <div class="job-head">
+                <div><p class="job-title">Senior Full-Stack Developer</p><p class="job-org">Apprication Pvt Ltd, Goregaon, Mumbai</p></div>
+                <p class="when"><span class="now">NOW</span>Oct 2025 to present</p>
+            </div>
+            <p class="job-sum">Building the Quickvee commerce platform: a payment gateway, POS back office, AI merchant
+                analytics and the mobile apps on top. 1,500+ commits across 15 repositories.</p>
+
+            <div class="proj">
+                <h3>Quickvee Pay, Merchant Console <span class="tech">Next.js, TypeScript, Redux Toolkit, MUI, AWS S3</span></h3>
+                <ul class="points">
+                    <li>Primary contributor (about 800 commits) to the console merchants and operations teams use to run card and ACH payments.</li>
+                    <li>Built the fraud-rules editor with nested conditions, backtesting against historical payments, and the fraud review queue.</li>
+                    <li>Shipped payouts, pricing plans, API-key management, OCR document extraction for onboarding and “view as merchant” support sessions.</li>
+                </ul>
+            </div>
+
+            <div class="proj">
+                <h3>Quickvee Pay, Payments Engine <span class="tech">Go, PostgreSQL, Kafka, Datadog, Docker</span></h3>
+                <ul class="points">
+                    <li>Own the real-time fraud evaluation engine: rules over risk scores, account age and IP intelligence, with test mode and Slack and email alerts.</li>
+                    <li>Built the payouts API with an external provider, plus scheduled reports, disputes, returns and recurring plans.</li>
+                </ul>
+            </div>
+
+            <div class="proj">
+                <h3>Quickvee AI Studio <span class="tech">Next.js, Vega-Lite, Recharts, PostgreSQL</span></h3>
+                <ul class="points">
+                    <li>Merchants ask about their store in plain English and get AI-generated dashboards streamed back, with scheduled email and SMS reports.</li>
+                    <li>Built an AI-assisted purchase-order tool covering drafts, vendor selection and received quantities.</li>
+                </ul>
+            </div>
+
+            <div class="proj">
+                <h3>Quickvee POS, Platform and Back Office <span class="tech">Node.js, Express, MySQL, AWS SQS, React</span></h3>
+                <ul class="points">
+                    <li>Migrated legacy PHP endpoints to Node.js and built an event-driven purchase-order pipeline on SQS with product matching.</li>
+                    <li>Reworked customer management: account merging, loyalty points, store credit and order history.</li>
+                </ul>
+            </div>
+
+            <div class="proj">
+                <h3>Also at Apprication</h3>
+                <ul class="points">
+                    <li><strong>Quickvee Pay Mobile</strong> (React Native, Expo): merchant app with Face ID sign-in, ACH payments, disputes and recurring plans.</li>
+                    <li><strong>Online storefront and search</strong> (React, OpenSearch): filters with URL-synced state, sorting and popularity ranking.</li>
+                    <li><strong>Merchant account application</strong> (React, TypeScript): multi-step onboarding with ID upload and client-side encryption of sensitive fields.</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="job">
+            <div class="job-head">
+                <div><p class="job-title">Senior Software Developer</p><p class="job-org">Cableguy CATV Digital Pvt Ltd, Bhayander, Mumbai</p></div>
+                <p class="when">Nov 2021 to Oct 2025</p>
+            </div>
+            <p class="job-sum">Built the software that runs a cable and OTT business: subscriber billing, broadcast content,
+                customer messaging and the Android TV app on the set-top box.</p>
+
+            <div class="proj">
+                <h3>Subscriber Management System <span class="tech">Node.js, Express, React, PostgreSQL, Socket.io</span></h3>
+                <ul class="points">
+                    <li>Subscriptions, invoicing and prepaid and postpaid billing for cable and OTT platforms.</li>
+                    <li>TRAI-compliant regulatory reporting, MSO to LCO access hierarchy with role-based permissions, and a real-time operations dashboard.</li>
+                    <li>Inventory for set-top boxes, routers and smart cards with QR and barcode tagging.</li>
+                </ul>
+            </div>
+
+            <div class="proj">
+                <h3>IPTV Android TV App <span class="tech">Kotlin, Jetpack Compose, ExoPlayer</span></h3>
+                <ul class="points">
+                    <li>Live TV, video on demand, an electronic programme guide and deep links into OTT apps, built for remote navigation.</li>
+                    <li>Auto-recovery from stream drops, adaptive bitrate, parental controls, and subtitle and audio-track switching.</li>
+                </ul>
+            </div>
+
+            <div class="proj">
+                <h3>Broadcast Content Management System <span class="tech">Node.js, React, Socket.io, FFmpeg</span></h3>
+                <ul class="points">
+                    <li>Real-time multi-user CMS with an FFmpeg pipeline for encoding and thumbnails, scheduling, approval workflows and viewership analytics.</li>
+                </ul>
+            </div>
+
+            <div class="proj">
+                <h3>Also at Cableguy</h3>
+                <ul class="points">
+                    <li><strong>WhatsApp Campaign Manager</strong> (WhatsApp Cloud API): bulk templated campaigns, delivery webhooks, rate limiting and failover.</li>
+                    <li><strong>TravoHill</strong> (React, Node.js, Android, Google Maps): ride booking with live GPS tracking, fare estimation, wallet and refunds.</li>
+                    <li><strong>E-commerce portal</strong> (React, Node.js, PostgreSQL): catalogue, cart, Razorpay checkout and admin back end.</li>
+                    <li><strong>Production operations</strong>: ran Node.js APIs and PostgreSQL and MySQL on cloud and on-prem servers with Redis, Nginx, PM2 and Grafana, including backups and hardening.</li>
+                </ul>
+            </div>
+        </article>
+    </section>
+
+    <section>
+        <h2><span class="ch">02</span>Skills</h2>
+        <dl class="skills">
+            <div><dt>Frontend</dt><dd>React, Next.js, TypeScript, Redux Toolkit, Tailwind CSS, MUI</dd></div>
+            <div><dt>Backend</dt><dd>Go, Node.js, Express, Nest.js, Socket.io, REST APIs</dd></div>
+            <div><dt>Mobile and TV</dt><dd>Android (Java, Kotlin), Jetpack Compose, ExoPlayer, Android TV, React Native, Expo</dd></div>
+            <div><dt>Data</dt><dd>PostgreSQL, MySQL, Redis, OpenSearch, Kafka, AWS SQS</dd></div>
+            <div><dt>Infra and tools</dt><dd>Docker, AWS, Nginx, Datadog, Grafana, Git</dd></div>
+            <div><dt>Also</dt><dd>Python, C# and .NET, FFmpeg, Playwright, Vitest, Jest</dd></div>
+        </dl>
+    </section>
+
+    <section>
+        <h2><span class="ch">03</span>Side projects</h2>
+        <ul class="side">
+            <li><a href="https://github.com/praneth2580/RIDECORE">RIDECORE</a> (React, Capacitor). A spare phone becomes a motorcycle dash with voice turn-by-turn.</li>
+            <li><a href="https://github.com/praneth2580/TrailCompass">TrailCompass</a> (React, Valhalla). Offline-first motorcycle navigation for Indian roads.</li>
+            <li><a href="https://github.com/praneth2580/WRAITH">wraith</a> (TypeScript, Playwright). Browser automation library with human-like input, on npm.</li>
+            <li><a href="https://github.com/praneth2580/REDUCED-QR">RQR, Reduced QR</a> (TypeScript). A colour 2D code with Huffman coding and Reed-Solomon.</li>
+            <li><a href="https://github.com/praneth2580/ELEMENT-CLASH">Element Clash</a> (React, Canvas). Turn-based elemental card battler with a rule engine.</li>
+            <li><a href="https://github.com/praneth2580/Stockpy">Stockpy</a> (Python, Pandas). NSE and BSE stock scanner with a daily F&amp;O report on Telegram.</li>
+        </ul>
+        <p class="more">More projects at <a href="https://praneth2580.github.io/#ch-06">praneth2580.github.io</a></p>
+    </section>
+
+    <section>
+        <h2><span class="ch">04</span>Education</h2>
+        <ul class="edu">
+            <li><p><strong>M.Sc. Computer Science</strong>, University of Mumbai</p><span>2025</span></li>
+            <li><p><strong>B.Sc. Computer Science</strong>, V.K. Krishna Menon College, Mumbai</p><span>2021</span></li>
+        </ul>
+    </section>
+</body>
+
+</html>

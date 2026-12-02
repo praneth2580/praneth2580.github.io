@@ -1,10 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0d59f2;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  <rect width="100" height="100" rx="20" fill="url(#grad)"/>
-  <text x="50" y="70" font-family="Inter, sans-serif" font-size="60" font-weight="900" fill="white" text-anchor="middle" dominant-baseline="middle">P</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#081233"/>
+  <g transform="translate(8 14)">
+    <rect x="0" y="0" width="48" height="32" rx="5" fill="#eef2ff"/>
+    <rect x="3" y="3" width="6" height="26" fill="#c0c0c0"/>
+    <rect x="9" y="3" width="6" height="26" fill="#c0c000"/>
+    <rect x="15" y="3" width="6" height="26" fill="#00c0c0"/>
+    <rect x="21" y="3" width="6" height="26" fill="#00c000"/>
+    <rect x="27" y="3" width="6" height="26" fill="#c000c0"/>
+    <rect x="33" y="3" width="6" height="26" fill="#c00000"/>
+    <rect x="39" y="3" width="6" height="26" fill="#0000c0"/>
+  </g>
 </svg>
